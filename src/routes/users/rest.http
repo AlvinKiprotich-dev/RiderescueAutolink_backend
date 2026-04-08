@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5000/users
+
+
+### Get Users
+GET {{baseUrl}}
+
+### Get User Profile
+GET {{baseUrl}}/profile/me
+
+### Update User Profile
+PUT {{baseUrl}}/profile/me
+Content-Type: application/json
+
+{
+  "phone": "+254712345678",
+  "avatar": "https://www.shutterstock.com/image-photo/natural-hills-picture-growing-shining-600nw-1735499282.jpg"
+}
+

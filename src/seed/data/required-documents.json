@@ -1,0 +1,173 @@
+[
+  {
+    "serviceType": "mechanic",
+    "documentType": "id_front",
+    "name": "ID Card (Front)",
+    "description": "Upload front side of your ID card",
+    "required": true,
+    "order": 1,
+    "isActive": true
+  },
+  {
+    "serviceType": "mechanic",
+    "documentType": "id_back",
+    "name": "ID Card (Back)",
+    "description": "Upload back side of your ID card",
+    "required": true,
+    "order": 2,
+    "isActive": true
+  },
+  {
+    "serviceType": "mechanic",
+    "documentType": "good_conduct",
+    "name": "Good Conduct Certificate",
+    "description": "Upload your good conduct certificate",
+    "required": true,
+    "order": 3,
+    "isActive": true
+  },
+  {
+    "serviceType": "mechanic",
+    "documentType": "professional_certificate",
+    "name": "Professional Certificate",
+    "description": "Upload your professional certification",
+    "required": true,
+    "order": 4,
+    "isActive": true
+  },
+  {
+    "serviceType": "mechanic",
+    "documentType": "passport_photo",
+    "name": "Passport Photo",
+    "description": "Upload a clear passport-sized photo",
+    "required": false,
+    "order": 5,
+    "isActive": true
+  },
+  {
+    "serviceType": "mechanic",
+    "documentType": "license",
+    "name": "Driver's License",
+    "description": "Upload your valid driver's license",
+    "required": true,
+    "order": 6,
+    "isActive": true
+  },
+  {
+    "serviceType": "garage",
+    "documentType": "business_license",
+    "name": "Business License",
+    "description": "Upload your business license",
+    "required": true,
+    "order": 1,
+    "isActive": true
+  },
+  {
+    "serviceType": "garage",
+    "documentType": "insurance",
+    "name": "Insurance Certificate",
+    "description": "Upload your insurance certificate",
+    "required": true,
+    "order": 2,
+    "isActive": true
+  },
+  {
+    "serviceType": "garage",
+    "documentType": "business_permit",
+    "name": "Business Permit",
+    "description": "Upload your business permit",
+    "required": true,
+    "order": 3,
+    "isActive": true
+  },
+  {
+    "serviceType": "garage",
+    "documentType": "photos_of_garage",
+    "name": "Garage Photos",
+    "description": "Upload 2–3 clear photos of your garage",
+    "required": false,
+    "order": 4,
+    "isActive": true
+  },
+  {
+    "serviceType": "garage",
+    "documentType": "good_conduct",
+    "name": "Good Conduct Certificate",
+    "description": "Upload your good conduct certificate",
+    "required": true,
+    "order": 5,
+    "isActive": true
+  },
+  {
+    "serviceType": "garage",
+    "documentType": "professional_certificate",
+    "name": "Professional Certificate",
+    "description": "Upload your professional certification",
+    "required": true,
+    "order": 6,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "business_license",
+    "name": "Business License",
+    "description": "Upload your business license",
+    "required": true,
+    "order": 1,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "insurance",
+    "name": "Insurance Certificate",
+    "description": "Upload your insurance certificate",
+    "required": true,
+    "order": 2,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "towing_permit",
+    "name": "Towing Permit",
+    "description": "Upload your towing permit",
+    "required": true,
+    "order": 3,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "business_permit",
+    "name": "Business Permit",
+    "description": "Upload your business permit",
+    "required": true,
+    "order": 4,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "vehicle_logbook",
+    "name": "Vehicle Logbook",
+    "description": "Upload the logbook for your towing vehicle",
+    "required": false,
+    "order": 5,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "license",
+    "name": "Driver's License",
+    "description": "Upload your valid driver's license",
+    "required": true,
+    "order": 6,
+    "isActive": true
+  },
+  {
+    "serviceType": "towing",
+    "documentType": "good_conduct",
+    "name": "Good Conduct Certificate",
+    "description": "Upload your good conduct certificate",
+    "required": true,
+    "order": 7,
+    "isActive": true
+  }
+]

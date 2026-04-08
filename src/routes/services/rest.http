@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:5000/services
+@token = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY0ZjIyYjI0YjI4YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4MjY5YjI4
+@serviceId = 686c8a0fc892e6015304e53b
+
+### Get All Services Near Me
+GET {{baseUrl}}/request/near-me?page=1&limit=10&sort=-rating,-reviewCount&latitude=36.8219&longitude=-1.2921&radius=10000&brandOfExpertise=Toyota&areaOfExpertise=Engine Repair,Brake System,Electrical,Diagnostics
+
+### Register New Service (Mechanic)
+POST {{baseUrl}}/register
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "type": "mechanic",
+  "name": "John's Auto Repair",
+  "about": "Expert mechanic with 10+ years of experience in all types of vehicles",
+  "photo": "https://example.com/images/mechanic.jpg",
+  "phone": "+254712345678",
+  "email": "john@autorepair.com",
+  "address": "123 Main Street",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "geoLocation": {
+    "type": "Point",
+    "coordinates": [36.8219, -1.2921]
+  },
+  "brandOfExpertise": ["Toyota", "Honda", "Ford", "BMW"],
+  "areaOfExpertise": ["Engine Repair", "Brake System", "Electrical", "Diagnostics"],
+  "costForExpertise": [5000, 3000, 4000, 2000]
+}
+
+### Get All Services
+GET {{baseUrl}}?page=1&limit=10
+
+### Get Services by Type
+GET {{baseUrl}}/type/mechanic
+
+### Get Service by ID
+GET {{baseUrl}}/{{serviceId}}
+
+### Get Service Profile
+GET {{baseUrl}}/me/accounts
+
+### Update Service Profile
+PUT {{baseUrl}}/{{serviceId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Updated Service Name",
+  "about": "Updated service description",
+  "phone": "+254712345679"
+}
+
+### Update Service Status
+PATCH {{baseUrl}}/{{serviceId}}/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "approved"
+}
+
+### Update Service Availability
+PATCH {{baseUrl}}/{{serviceId}}/availability
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "isAvailable": false
+}
+
+### Delete Service
+DELETE {{baseUrl}}/{{serviceId}}
+Authorization: Bearer {{token}}

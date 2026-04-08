@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:5000/representatives
+
+# !PROTECTED ROUTES
+
+### Create Representative
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "garageId": "garage_id_here",
+  "role": "manager"
+}
+
+### Get All Representatives
+GET {{baseUrl}}
+
+### Get Representatives by Garage
+GET {{baseUrl}}/garage/:garageId
+
+### Get Representatives by User
+GET {{baseUrl}}/user
+
+### Update Representative
+PUT {{baseUrl}}/:id
+Content-Type: application/json
+
+{
+  "role": "staff"
+}
+
+### Update Representative Status
+PATCH {{baseUrl}}/:id/status
+Content-Type: application/json
+
+{
+  "status": "inactive"
+}
+
+### Delete Representative
+DELETE {{baseUrl}}/:id 

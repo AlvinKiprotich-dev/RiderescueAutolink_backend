@@ -1,0 +1,250 @@
+@baseUrl = http://localhost:5000/notifications
+@token = Bearer YOUR_JWT_TOKEN_HERE
+@notificationId = 686c8608c892e6015304e515
+@userId = 686c62be027d1bc7668b3797
+@serviceId = 686c8608c892e6015304e515
+@requestId = 686c8608c892e6015304e515
+
+### ========================================
+### NOTIFICATION MANAGEMENT
+### ========================================
+
+### Get User Notifications (Paginated)
+GET {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get User Notifications with Filters
+GET {{baseUrl}}?page=1&limit=10&status=unread&type=service_approved
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get Unread Notification Count
+GET {{baseUrl}}/unread-count
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get Notification by ID
+GET {{baseUrl}}/{{notificationId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+### Mark Notification as Read
+PATCH {{baseUrl}}/{{notificationId}}/read
+Authorization: {{token}}
+Content-Type: application/json
+
+### Mark All Notifications as Read
+PATCH {{baseUrl}}/mark-all-read
+Authorization: {{token}}
+Content-Type: application/json
+
+### Delete Notification
+DELETE {{baseUrl}}/{{notificationId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+### ========================================
+### NOTIFICATION CREATION (FOR TESTING)
+### ========================================
+
+### Create Service Approval Notification
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "userId": "{{userId}}",
+  "type": "service_approved",
+  "title": "Service Approved!",
+  "message": "Your service 'AutoCare Pro' has been approved and is now live.",
+  "data": {
+    "service_id": "{{serviceId}}",
+    "service_name": "AutoCare Pro",
+    "action": "view_service"
+  }
+}
+
+### Create Service Rejection Notification
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "userId": "{{userId}}",
+  "type": "service_rejected",
+  "title": "Service Update Required",
+  "message": "Your service needs updates before approval. Please review the requirements.",
+  "data": {
+    "service_id": "{{serviceId}}",
+    "service_name": "AutoCare Pro",
+    "reason": "Missing required documents",
+    "action": "edit_service"
+  }
+}
+
+### Create New Request Notification
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "userId": "{{userId}}",
+  "type": "new_request",
+  "title": "New Service Request",
+  "message": "You have a new service request from John Doe for emergency towing.",
+  "data": {
+    "request_id": "{{requestId}}",
+    "customer_name": "John Doe",
+    "service_type": "towing",
+    "action": "view_request"
+  }
+}
+
+### Create Payment Received Notification
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "userId": "{{userId}}",
+  "type": "payment_received",
+  "title": "Payment Received",
+  "message": "You received a payment of $150.00 for service request #12345.",
+  "data": {
+    "amount": 150.00,
+    "currency": "USD",
+    "transaction_id": "txn_123456789",
+    "request_id": "{{requestId}}",
+    "action": "view_payment"
+  }
+}
+
+### Create System Message Notification
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "userId": "{{userId}}",
+  "type": "system_message",
+  "title": "System Maintenance",
+  "message": "The system will be under maintenance from 2-4 AM. Some features may be temporarily unavailable.",
+  "data": {
+    "maintenance_type": "scheduled",
+    "duration": "2 hours",
+    "action": "view_details"
+  }
+}
+
+### Create Booking Status Update Notification
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "userId": "{{userId}}",
+  "type": "booking_status_update",
+  "title": "Booking Status Updated",
+  "message": "Your booking #BK12345 has been accepted by the service provider.",
+  "data": {
+    "booking_id": "{{requestId}}",
+    "status": "accepted",
+    "service_name": "AutoCare Pro",
+    "action": "view_booking"
+  }
+}
+
+### ========================================
+### BULK OPERATIONS
+### ========================================
+
+### Get Notification Statistics
+GET {{baseUrl}}/stats
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get Notifications by Type
+GET {{baseUrl}}/type/service_approved
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get Notifications by Date Range
+GET {{baseUrl}}?startDate=2024-01-01&endDate=2024-12-31
+Authorization: {{token}}
+Content-Type: application/json
+
+### ========================================
+### ERROR TESTING
+### ========================================
+
+### Test Invalid Token
+GET {{baseUrl}}
+Authorization: Bearer invalid_token
+Content-Type: application/json
+
+### Test Missing Required Fields
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "title": "Incomplete Notification"
+}
+
+### Test Invalid Notification ID
+GET {{baseUrl}}/invalid_id
+Authorization: {{token}}
+Content-Type: application/json
+
+### Test Mark Non-existent Notification as Read
+PATCH {{baseUrl}}/invalid_id/read
+Authorization: {{token}}
+Content-Type: application/json
+
+### ========================================
+### RESPONSE EXAMPLES
+### ========================================
+
+# Expected successful response for GET /notifications:
+# {
+#   "success": true,
+#   "message": "Notifications fetched successfully",
+#   "data": {
+#     "notifications": [
+#       {
+#         "_id": "686c8608c892e6015304e515",
+#         "user": "686c62be027d1bc7668b3797",
+#         "type": "service_approved",
+#         "title": "Service Approved!",
+#         "message": "Your service has been approved",
+#         "data": { ... },
+#         "status": "sent",
+#         "sentAt": "2024-01-15T10:30:00.000Z",
+#         "readAt": null,
+#         "createdAt": "2024-01-15T10:30:00.000Z",
+#         "updatedAt": "2024-01-15T10:30:00.000Z"
+#       }
+#     ],
+#     "pagination": {
+#       "page": 1,
+#       "limit": 10,
+#       "total": 25,
+#       "pages": 3
+#     }
+#   }
+# }
+
+# Expected successful response for PATCH /notifications/{id}/read:
+# {
+#   "success": true,
+#   "message": "Notification marked as read",
+#   "data": {
+#     "notification": {
+#       "_id": "686c8608c892e6015304e515",
+#       "status": "read",
+#       "readAt": "2024-01-15T11:00:00.000Z",
+#       ...
+#     }
+#   }
+# } 

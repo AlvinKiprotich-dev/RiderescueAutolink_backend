@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:5000/expertise
+@token = Bearer YOUR_TOKEN_HERE
+@expertiseId = 686c006cfcce339d344986d9
+
+### Get All Expertise with Pagination
+GET {{baseUrl}}?page=1&limit=100
+
+### Get Expertise by ID
+GET {{baseUrl}}/{{expertiseId}}
+
+### Create New Expertise (Mechanical)
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "name": "Engine Repair",
+  "description": "Complete engine repair and maintenance services",
+  "category": "mechanical",
+  "serviceTypes": ["mechanic"],
+  "estimatedCost": 15000,
+  "estimatedDurationHrs": 1.5,
+  "isActive": true
+}
+
+### Update Expertise
+PUT {{baseUrl}}/{{expertiseId}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "name": "Advanced Engine Repair",
+  "description": "Updated description for advanced engine repair services",
+  "estimatedCost": 18000,
+  "estimatedDuration": 300
+}
+
+### Toggle Expertise Status
+PATCH {{baseUrl}}/{{expertiseId}}/toggle
+Authorization: {{token}}
+
+### Delete Expertise
+DELETE {{baseUrl}}/{{expertiseId}}
+Authorization: {{token}} 

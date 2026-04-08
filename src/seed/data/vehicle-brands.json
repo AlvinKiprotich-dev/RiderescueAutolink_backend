@@ -1,0 +1,296 @@
+[
+  {
+    "name": "Toyota",
+    "description": "Japanese automotive manufacturer known for reliability and fuel efficiency",
+    "logo": "https://example.com/logos/toyota.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Honda",
+    "description": "Japanese manufacturer of automobiles, motorcycles, and power equipment",
+    "logo": "https://example.com/logos/honda.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Ford",
+    "description": "American multinational automaker with a rich history in automotive innovation",
+    "logo": "https://example.com/logos/ford.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "BMW",
+    "description": "German multinational manufacturer of luxury vehicles and motorcycles",
+    "logo": "https://example.com/logos/bmw.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Mercedes-Benz",
+    "description": "German global automobile marque known for luxury vehicles",
+    "logo": "https://example.com/logos/mercedes.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Nissan",
+    "description": "Japanese multinational automobile manufacturer",
+    "logo": "https://example.com/logos/nissan.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Volkswagen",
+    "description": "German multinational automotive manufacturing company",
+    "logo": "https://example.com/logos/volkswagen.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Audi",
+    "description": "German automobile manufacturer of luxury vehicles",
+    "logo": "https://example.com/logos/audi.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Hyundai",
+    "description": "South Korean multinational automotive manufacturer",
+    "logo": "https://example.com/logos/hyundai.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Kia",
+    "description": "South Korean multinational automotive manufacturer",
+    "logo": "https://example.com/logos/kia.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Subaru",
+    "description": "Japanese multinational corporation and transportation conglomerate",
+    "logo": "https://example.com/logos/subaru.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Mazda",
+    "description": "Japanese multinational automaker based in Hiroshima",
+    "logo": "https://example.com/logos/mazda.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Lexus",
+    "description": "Luxury vehicle division of the Japanese automaker Toyota",
+    "logo": "https://example.com/logos/lexus.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Infiniti",
+    "description": "Luxury vehicle division of Japanese automaker Nissan",
+    "logo": "https://example.com/logos/infiniti.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Acura",
+    "description": "Luxury vehicle division of Japanese automaker Honda",
+    "logo": "https://example.com/logos/acura.png",
+    "category": "automotive",
+    "isActive": true
+  },
+  {
+    "name": "Yamaha",
+    "description": "Japanese multinational corporation and conglomerate with motorcycles",
+    "logo": "https://example.com/logos/yamaha.png",
+    "category": "motorcycle",
+    "isActive": true
+  },
+  {
+    "name": "Kawasaki",
+    "description": "Japanese multinational corporation known for motorcycles",
+    "logo": "https://example.com/logos/kawasaki.png",
+    "category": "motorcycle",
+    "isActive": true
+  },
+  {
+    "name": "Suzuki",
+    "description": "Japanese multinational corporation known for motorcycles and automobiles",
+    "logo": "https://example.com/logos/suzuki.png",
+    "category": "motorcycle",
+    "isActive": true
+  },
+  {
+    "name": "Ducati",
+    "description": "Italian company that designs and manufactures motorcycles",
+    "logo": "https://example.com/logos/ducati.png",
+    "category": "motorcycle",
+    "isActive": true
+  },
+  {
+    "name": "Harley-Davidson",
+    "description": "American motorcycle manufacturer",
+    "logo": "https://example.com/logos/harley-davidson.png",
+    "category": "motorcycle",
+    "isActive": true
+  },
+  {
+    "name": "Volvo",
+    "description": "Swedish multinational manufacturing company known for trucks",
+    "logo": "https://example.com/logos/volvo.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Scania",
+    "description": "Swedish manufacturer of commercial vehicles",
+    "logo": "https://example.com/logos/scania.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "MAN",
+    "description": "German multinational mechanical engineering company",
+    "logo": "https://example.com/logos/man.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Iveco",
+    "description": "Italian multinational industrial vehicle manufacturing company",
+    "logo": "https://example.com/logos/iveco.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "DAF",
+    "description": "Dutch truck manufacturing company",
+    "logo": "https://example.com/logos/daf.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Mercedes-Benz Trucks",
+    "description": "German truck manufacturer division of Daimler AG",
+    "logo": "https://example.com/logos/mercedes-trucks.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Isuzu",
+    "description": "Japanese commercial vehicles and diesel engine manufacturing company",
+    "logo": "https://example.com/logos/isuzu.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Hino",
+    "description": "Japanese manufacturer of commercial vehicles and diesel engines",
+    "logo": "https://example.com/logos/hino.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Fuso",
+    "description": "Japanese manufacturer of trucks and buses",
+    "logo": "https://example.com/logos/fuso.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Tata",
+    "description": "Indian multinational automotive manufacturing company",
+    "logo": "https://example.com/logos/tata.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Ashok Leyland",
+    "description": "Indian multinational automotive manufacturer",
+    "logo": "https://example.com/logos/ashok-leyland.png",
+    "category": "truck",
+    "isActive": true
+  },
+  {
+    "name": "Marcopolo",
+    "description": "Brazilian bus manufacturer",
+    "logo": "https://example.com/logos/marcopolo.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Mercedes-Benz Buses",
+    "description": "German bus manufacturer division of Daimler AG",
+    "logo": "https://example.com/logos/mercedes-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Volvo Buses",
+    "description": "Swedish bus manufacturer division of Volvo Group",
+    "logo": "https://example.com/logos/volvo-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Scania Buses",
+    "description": "Swedish bus manufacturer division of Scania AB",
+    "logo": "https://example.com/logos/scania-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "MAN Buses",
+    "description": "German bus manufacturer division of MAN SE",
+    "logo": "https://example.com/logos/man-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Iveco Buses",
+    "description": "Italian bus manufacturer division of Iveco",
+    "logo": "https://example.com/logos/iveco-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Tata Buses",
+    "description": "Indian bus manufacturer division of Tata Motors",
+    "logo": "https://example.com/logos/tata-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Ashok Leyland Buses",
+    "description": "Indian bus manufacturer division of Ashok Leyland",
+    "logo": "https://example.com/logos/ashok-leyland-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Hino Buses",
+    "description": "Japanese bus manufacturer division of Hino Motors",
+    "logo": "https://example.com/logos/hino-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Isuzu Buses",
+    "description": "Japanese bus manufacturer division of Isuzu Motors",
+    "logo": "https://example.com/logos/isuzu-buses.png",
+    "category": "bus",
+    "isActive": true
+  },
+  {
+    "name": "Fuso Buses",
+    "description": "Japanese bus manufacturer division of Mitsubishi Fuso",
+    "logo": "https://example.com/logos/fuso-buses.png",
+    "category": "bus",
+    "isActive": true
+  }
+]

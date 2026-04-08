@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5000/brands
+@token = Bearer YOUR_TOKEN_HERE
+@brandId = 686c07a9bc189cd376af1e21
+
+### Get All Brands with Pagination
+GET {{baseUrl}}?page=1&limit=10
+
+### Get Brand by ID
+GET {{baseUrl}}/{{brandId}}
+
+### Create New Brand
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "name": "Toyota",
+  "description": "Japanese automotive manufacturer",
+  "logo": "https://example.com/logos/toyota.png",
+  "category": "automotive",
+  "isActive": true
+}
+
+### Update Brand
+PUT {{baseUrl}}/{{brandId}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "name": "Toyota Motor Corporation",
+  "description": "Updated description for Toyota",
+  "logo": "https://example.com/logos/toyota_new.png"
+}
+
+### Toggle Brand Status
+PATCH {{baseUrl}}/{{brandId}}/toggle
+Authorization: {{token}}
+
+### Delete Brand
+DELETE {{baseUrl}}/{{brandId}}
+Authorization: {{token}} 

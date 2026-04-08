@@ -1,0 +1,84 @@
+@baseUrl = http://localhost:5000/working-hours
+
+### Create Working Hours
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "service": "service_id_here",
+  "monday": {
+    "start": "08:00",
+    "end": "17:00"
+  },
+  "tuesday": {
+    "start": "08:00",
+    "end": "17:00"
+  },
+  "wednesday": {
+    "start": "08:00",
+    "end": "17:00"
+  },
+  "thursday": {
+    "start": "08:00",
+    "end": "17:00"
+  },
+  "friday": {
+    "start": "08:00",
+    "end": "17:00"
+  },
+  "saturday": {
+    "start": "09:00",
+    "end": "13:00"
+  },
+  "sunday": {
+    "start": "Closed",
+    "end": "Closed"
+  }
+}
+
+### Get Working Hours by Service ID
+GET {{baseUrl}}/service_id_here
+
+### Check if Service is Open
+GET {{baseUrl}}/service_id_here/is-open
+
+### Update Working Hours
+PUT {{baseUrl}}/service_id_here
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "monday": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "tuesday": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "wednesday": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "thursday": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "friday": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "saturday": {
+    "start": "10:00",
+    "end": "14:00"
+  },
+  "sunday": {
+    "start": "Closed",
+    "end": "Closed"
+  }
+}
+
+### Delete Working Hours
+DELETE {{baseUrl}}/service_id_here
+Authorization: Bearer YOUR_TOKEN_HERE 

@@ -1,0 +1,71 @@
+├── src/                          # Source code
+│   ├── config/                   # Configuration files
+│   │   ├── database.ts           # Database configuration
+│   │   └── environment.ts        # Environment variables configuration
+│   │
+│   ├── middleware/               # Express middleware
+│   │   ├── auth-user.ts         # User authentication middleware
+│   │   └── error-handler.ts     # Global error handling middleware
+│   │
+│   ├── routes/                   # API routes
+│   │   ├── garages/             # Garage management
+│   │   │   ├── controller.ts    # Garage controllers
+│   │   │   ├── model.ts         # Garage data model
+│   │   │   ├── routes.ts        # Garage routes
+│   │   │   ├── service.ts       # Garage business logic
+│   │   │   └── type.ts          # Garage type definitions
+│   │   │
+│   │   ├── mechanics/           # Mechanic management
+│   │   │   ├── controller.ts    # Mechanic controllers
+│   │   │   ├── model.ts         # Mechanic data model
+│   │   │   ├── routes.ts        # Mechanic routes
+│   │   │   ├── service.ts       # Mechanic business logic
+│   │   │   └── type.ts          # Mechanic type definitions
+│   │   │
+│   │   ├── users/               # User management
+│   │   │   ├── controller.ts    # User controllers
+│   │   │   ├── model.ts         # User data model
+│   │   │   ├── routes.ts        # User routes
+│   │   │   ├── service.ts       # User business logic
+│   │   │   └── type.ts          # User type definitions
+│   │   │
+│   │   ├── vehicles/            # Vehicle management
+│   │   │   ├── controller.ts    # Vehicle controllers
+│   │   │   ├── model.ts         # Vehicle data model
+│   │   │   ├── routes.ts        # Vehicle routes
+│   │   │   ├── service.ts       # Vehicle business logic
+│   │   │   └── type.ts          # Vehicle type definitions
+│   │   │
+│   │   │   └── services/        # Vehicle service requests
+│   │   │       ├── controller.ts    # Service request controllers
+│   │   │       ├── model.ts         # Service request data model
+│   │   │       ├── routes.ts        # Service request routes
+│   │   │       ├── service.ts       # Service request business logic
+│   │   │       └── type.ts          # Service request type definitions
+│   │   │
+│   │   └── upload/              # File upload handling
+│   │       ├── controller.ts    # Upload controllers
+│   │       ├── routes.ts        # Upload routes
+│   │       └── service.ts       # Upload business logic
+│   │
+│   ├── types/                   # Global type definitions
+│   │   └── index.ts            # Type exports
+│   │
+│   ├── utils/                   # Utility functions
+│   │   ├── api.catcher.ts      # Async error handling
+│   │   ├── api.errors.ts       # Custom error classes
+│   │   ├── api.features.ts     # API query features
+│   │   └── api.response.ts     # API response formatting
+│   │
+│   └── index.ts                # Application entry point
+│
+├── uploads/                     # File upload storage
+├── .env                        # Environment variables
+├── .gitignore                  # Git ignore rules
+├── docker-compose.yaml         # Docker compose configuration
+├── Dockerfile                  # Docker configuration
+├── nodemon.json               # Nodemon configuration
+├── package.json               # Project dependencies
+├── package-lock.json          # Dependency lock file
+├── README.md                  # Project documentation
+└── tsconfig.json              # TypeScript configuration

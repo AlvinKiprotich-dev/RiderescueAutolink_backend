@@ -1,0 +1,6 @@
+services:
+  users-app:
+    image: defy-events-apis-image
+    ports:
+      - "5000:5000"
+    restart: always

@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5000/services/documents/required
+@id = 686c006cfcce339d344986d9
+@serviceId = 68618407a62fb27d5ee8d3b8
+@token = FGGG
+### Get Required Documents
+GET {{baseUrl}}?limit=100
+
+### Get Required Documents for a Specific Service
+GET {{baseUrl}}/service/{{serviceId}}
+
+### Create Required Document Configuration
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "serviceType": "mechanic",
+  "documentType": "id_back",
+  "name": "ID Card (Back Side)",
+  "description": "Upload the back side of your government-issued ID card",
+  "required": true,
+  "order": 2
+}
+
+### Update Required Document Configuration
+PUT {{baseUrl}}/{{id}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "serviceType": "mechanic",
+  "documentType": "id_front",
+  "name": "ID Card (Front Side)",
+  "description": "Upload the front side of your government-issued ID card",
+  "required": true,
+  "order": 1
+}
+
+### Delete Required Document Configuration
+DELETE {{baseUrl}}/{{id}}
+Authorization: Bearer {{token}}

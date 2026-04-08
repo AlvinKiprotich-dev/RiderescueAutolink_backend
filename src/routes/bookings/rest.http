@@ -1,0 +1,265 @@
+@baseUrl = http://localhost:5000/bookings
+@token = Bearer YOUR_JWT_TOKEN_HERE
+@bookingId = 686c8608c892e6015304e515
+@serviceId = 68726e4f010305549085dbcc
+@userId = 686c62be027d1bc7668b3797
+@vehicleId = 687820689d953977f4945420
+
+### ========================================
+### BOOKING MANAGEMENT
+### ========================================
+
+### Create New Booking (Triggers notification to service provider)
+POST {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "service": "{{serviceId}}",
+    "vehicle": "{{vehicleId}}",
+  "issues": [ "AC not working", "flat tire", "stranded", "engine overheating", "brake problems"],
+  "description": "My car is making strange noises and the AC is not working. I need a mechanic to check my car",
+  "location": {
+    "type": "Point",
+    "coordinates": [36.8219, -1.2921]
+  },
+  "scheduledDate": "2025-07-17T10:00:00.000Z"
+}
+
+### Get User's Bookings
+GET {{baseUrl}}/user/me
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get User's Bookings with Filters
+GET {{baseUrl}}/user/me?status=pending&page=1&limit=10
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get Bookings for Service Provider
+GET {{baseUrl}}/service/{{serviceId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+### Get Booking by ID
+GET {{baseUrl}}/{{bookingId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+### Update Booking Details
+PUT {{baseUrl}}/{{bookingId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "description": "Updated description: Car is still overheating and now the AC is not working.",
+  "issues": ["engine overheating", "AC not working", "brake problems"]
+}
+
+### ========================================
+### BOOKING STATUS UPDATES (Triggers notifications to user)
+### ========================================
+
+### Accept Booking (Triggers notification to user)
+PATCH {{baseUrl}}/{{bookingId}}/status
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "status": "accepted"
+}
+
+### Reject Booking (Triggers notification to user)
+PATCH {{baseUrl}}/{{bookingId}}/status
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "status": "rejected"
+}
+
+### Complete Booking (Triggers notification to user)
+PATCH {{baseUrl}}/{{bookingId}}/status
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+
+### Set Booking to Pending
+PATCH {{baseUrl}}/{{bookingId}}/status
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "status": "pending"
+}
+
+### Delete Booking
+DELETE {{baseUrl}}/{{bookingId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+### ========================================
+### BOOKING SCENARIOS
+### ========================================
+
+### Scenario 1: Customer creates booking for emergency towing
+POST {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "service": "{{serviceId}}",
+  "vehicle": "{{vehicleId}}",
+  "issues": ["flat tire", "stranded"],
+  "description": "I have a flat tire and I'm stranded on the highway. Need emergency towing service.",
+  "location": {
+    "type": "Point",
+    "coordinates": [-73.935242, 40.730610]
+  },
+  "scheduledDate": "2024-01-20T14:30:00.000Z"
+}
+
+### Scenario 2: Customer creates booking for regular maintenance
+POST {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "service": "{{serviceId}}",
+  "vehicle": "{{vehicleId}}",
+  "issues": ["oil change", "brake inspection"],
+  "description": "Need regular maintenance including oil change and brake inspection.",
+  "location": {
+    "type": "Point",
+    "coordinates": [-73.935242, 40.730610]
+  },
+  "scheduledDate": "2024-01-25T09:00:00.000Z"
+}
+
+### Scenario 3: Customer creates booking for engine repair
+POST {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "service": "{{serviceId}}",
+  "vehicle": "{{vehicleId}}",
+  "issues": ["engine won't start", "check engine light"],
+  "description": "My car won't start and the check engine light is on. Suspect engine issues.",
+  "location": {
+    "type": "Point",
+    "coordinates": [-73.935242, 40.730610]
+  },
+  "scheduledDate": "2024-01-22T11:00:00.000Z"
+}
+
+### ========================================
+### NOTIFICATION TESTING
+### ========================================
+
+### Check notifications after creating booking
+GET http://localhost:5000/notifications
+Authorization: {{token}}
+Content-Type: application/json
+
+### Check notifications after status update
+GET http://localhost:5000/notifications?type=new_request
+Authorization: {{token}}
+Content-Type: application/json
+
+### Check unread notification count
+GET http://localhost:5000/notifications/unread-count
+Authorization: {{token}}
+Content-Type: application/json
+
+### ========================================
+### ERROR TESTING
+### ========================================
+
+### Test Invalid Service ID
+POST {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "service": "invalid_service_id",
+  "vehicle": "{{vehicleId}}",
+  "issues": ["test issue"],
+  "description": "Test booking with invalid service ID",
+  "location": {
+    "type": "Point",
+    "coordinates": [-73.935242, 40.730610]
+  }
+}
+
+### Test Missing Required Fields
+POST {{baseUrl}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "description": "Booking with missing required fields"
+}
+
+### Test Invalid Status Update
+PATCH {{baseUrl}}/{{bookingId}}/status
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "status": "invalid_status"
+}
+
+### Test Unauthorized Access
+GET {{baseUrl}}/{{bookingId}}
+Authorization: Bearer invalid_token
+Content-Type: application/json
+
+### ========================================
+### RESPONSE EXAMPLES
+### ========================================
+
+# Expected successful response for POST /bookings:
+# {
+#   "success": true,
+#   "message": "Booking created successfully",
+#   "data": {
+#     "request": {
+#       "_id": "686c8608c892e6015304e515",
+#       "user": "686c62be027d1bc7668b3797",
+#       "service": "686c8608c892e6015304e515",
+#       "vehicle": "686c8608c892e6015304e515",
+#       "issues": ["engine overheating", "brake problems"],
+#       "description": "My car is making strange noises...",
+#       "status": "pending",
+#       "location": {
+#         "type": "Point",
+#         "coordinates": [-73.935242, 40.730610]
+#       },
+#       "scheduledDate": "2024-01-20T10:00:00.000Z",
+#       "createdAt": "2024-01-15T10:30:00.000Z",
+#       "updatedAt": "2024-01-15T10:30:00.000Z"
+#     }
+#   }
+# }
+
+# Expected successful response for PATCH /bookings/{id}/status:
+# {
+#   "success": true,
+#   "message": "Status updated successfully",
+#   "data": {
+#     "request": {
+#       "_id": "686c8608c892e6015304e515",
+#       "status": "accepted",
+#       "updatedAt": "2024-01-15T11:00:00.000Z",
+#       ...
+#     }
+#   }
+# }
+
+# Notification will be automatically sent to:
+# 1. Service provider when booking is created
+# 2. User when booking status is updated 

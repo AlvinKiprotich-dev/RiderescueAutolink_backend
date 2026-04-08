@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:5000/services/documents
+@serviceId = 686a99aab4f7781746ffc5ad
+@documentId = 686c7f5cd60e440e220334e1
+@authToken = {{authToken}}
+
+@requiredDocumentId = 686c0d64a8dfada37adadc58
+
+### Get All Documents with Pagination
+GET {{baseUrl}}?page=1&limit=10
+
+### Get Document by ID
+GET {{baseUrl}}/{{documentId}}
+
+### Get All Documents for a Service
+GET {{baseUrl}}/service/{{serviceId}}
+
+### Create Service Document
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "type": "license",
+  "name": "Driver's License",
+  "url": "https://example.com/documents/license.pdf",
+  "service": "{{serviceId}}",
+  "document": "{{requiredDocumentId}}"
+}
+
+### Update Service Document
+PUT {{baseUrl}}/{{documentId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Updated Driver's License",
+  "url": "https://example.com/documents/updated_license.pdf"
+}
+
+### Delete Service Document
+DELETE {{baseUrl}}/{{documentId}}
+Authorization: Bearer {{authToken}}
+
+### Verify Service Document
+PATCH {{baseUrl}}/{{documentId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "verified": true
+}
+
+### Unverify Service Document
+PATCH {{baseUrl}}/{{documentId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "verified": false
+} 

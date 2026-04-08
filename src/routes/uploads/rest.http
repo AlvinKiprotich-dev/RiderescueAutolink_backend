@@ -1,0 +1,62 @@
+# @baseUrl = http://localhost:5000/uploads
+@baseUrl = https://b7hrbrwt-5000.uks1.devtunnels.ms/uploads
+
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY5OGM1MTZhZDBjM2UwNGM4MmI4NDYiLCJpYXQiOjE3NTE3NDc3NDcsImV4cCI6MTc1MzA0Mzc0N30.gkKJ8vf0aRQmC5JPHd1BjqolRvR3_Lc2gX0xflB-8Co
+
+
+### Upload File to Cloudinary and Save to Database (Basic)
+POST {{baseUrl}}/cloudinary
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Authorization: Bearer {{authToken}}
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="profile-image.webp"
+Content-Type: image/webp
+
+< C:\Users\pirungu\Desktop\Projects\riderescue_services\assets\icons\logo.png
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Delete File from Cloudinary and Update Database
+DELETE {{baseUrl}}/686991c4d14c29687526daed
+Authorization: Bearer {{authToken}}
+
+### Get Upload by ID
+GET {{baseUrl}}/6869920c89917ffff73ca2c5
+Authorization: Bearer {{authToken}}
+
+### Get Uploads by Authenticated User
+GET {{baseUrl}}/user/uploads
+Authorization: Bearer {{authToken}}
+
+### Get Upload by Public ID
+GET {{baseUrl}}/public/riderescue/public-id-here
+Authorization: Bearer {{authToken}}
+
+### Example: Client-side Unsigned Upload to Cloudinary
+# This is how you would upload directly to Cloudinary from the client
+# No API key or signature needed!
+
+# Step 1: Get upload info from your server
+GET {{baseUrl}}/cloudinary/info
+Authorization: Bearer {{authToken}}
+
+# Step 2: Upload directly to Cloudinary (from client-side JavaScript)
+# POST https://api.cloudinary.com/v1_1/YOUR_CLOUD_NAME/auto/upload
+# Content-Type: multipart/form-data
+# 
+# Form data:
+# - file: [your file]
+# - upload_preset: YOUR_UPLOAD_PRESET (configured in Cloudinary dashboard)
+# - folder: riderescue/profiles (optional)
+# - public_id: user-123 (optional)
+
+# Step 3: After successful upload, you can save the upload record to your database
+# by calling your upload endpoint with the Cloudinary response data
+
+### Test Cloudinary Configuration
+GET {{baseUrl}}/cloudinary/test
+Authorization: Bearer {{authToken}}
+
+### Get Cloudinary Upload Info for Unsigned Uploads
+GET {{baseUrl}}/cloudinary/info
+Authorization: Bearer {{authToken}}

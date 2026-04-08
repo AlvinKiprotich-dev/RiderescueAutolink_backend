@@ -1,0 +1,281 @@
+[
+  {
+    "name": "Engine Repair",
+    "description": "Complete engine repair and maintenance services including engine rebuilds, cylinder head work, and engine diagnostics",
+    "category": "mechanical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 15000,
+    "estimatedDurationHrs": 4,
+    "isActive": true
+  },
+  {
+    "name": "Transmission Repair",
+    "description": "Automatic and manual transmission repair, rebuild, and replacement services",
+    "category": "mechanical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 12000,
+    "estimatedDurationHrs": 3,
+    "isActive": true
+  },
+  {
+    "name": "Brake System Repair",
+    "description": "Complete brake system inspection, repair, and replacement including pads, rotors, and calipers",
+    "category": "mechanical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 8000,
+    "estimatedDurationHrs": 2,
+    "isActive": true
+  },
+  {
+    "name": "Suspension Repair",
+    "description": "Suspension system repair and replacement including shocks, struts, and bushings",
+    "category": "mechanical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 10000,
+    "estimatedDurationHrs": 2.5,
+    "isActive": true
+  },
+  {
+    "name": "Steering System Repair",
+    "description": "Power steering repair, alignment, and steering component replacement",
+    "category": "mechanical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 9000,
+    "estimatedDurationHrs": 2,
+    "isActive": true
+  },
+  {
+    "name": "Electrical System Diagnosis",
+    "description": "Complete electrical system diagnosis and repair including wiring, fuses, and electrical components",
+    "category": "electrical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 8000,
+    "estimatedDurationHrs": 2,
+    "isActive": true
+  },
+  {
+    "name": "Battery Service",
+    "description": "Battery testing, charging, replacement, and electrical system maintenance",
+    "category": "electrical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 3000,
+    "estimatedDurationHrs": 0.5,
+    "isActive": true
+  },
+  {
+    "name": "Alternator Repair",
+    "description": "Alternator testing, repair, and replacement services",
+    "category": "electrical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 6000,
+    "estimatedDurationHrs": 1.5,
+    "isActive": true
+  },
+  {
+    "name": "Starter Motor Repair",
+    "description": "Starter motor testing, repair, and replacement services",
+    "category": "electrical",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 5000,
+    "estimatedDurationHrs": 1,
+    "isActive": true
+  },
+  {
+    "name": "Computer Diagnostics",
+    "description": "Modern vehicle computer system diagnostics using advanced diagnostic equipment",
+    "category": "diagnostic",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 5000,
+    "estimatedDurationHrs": 1,
+    "isActive": true
+  },
+  {
+    "name": "Engine Performance Tuning",
+    "description": "Engine performance optimization and tuning for better efficiency and power",
+    "category": "diagnostic",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 7000,
+    "estimatedDurationHrs": 1.5,
+    "isActive": true
+  },
+  {
+    "name": "Emissions Testing",
+    "description": "Vehicle emissions testing and compliance verification",
+    "category": "diagnostic",
+    "serviceTypes": ["mechanic"],
+    "estimatedCost": 2000,
+    "estimatedDurationHrs": 0.5,
+    "isActive": true
+  },
+  {
+    "name": "Oil Change Service",
+    "description": "Complete oil change service including filter replacement and fluid top-up",
+    "category": "mechanical",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 3000,
+    "estimatedDurationHrs": 0.75,
+    "isActive": true
+  },
+  {
+    "name": "Tire Service",
+    "description": "Tire rotation, balancing, alignment, and replacement services",
+    "category": "mechanical",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 4000,
+    "estimatedDurationHrs": 1,
+    "isActive": true
+  },
+  {
+    "name": "Air Conditioning Service",
+    "description": "AC system diagnosis, repair, and refrigerant recharge services",
+    "category": "mechanical",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 6000,
+    "estimatedDurationHrs": 1.5,
+    "isActive": true
+  },
+  {
+    "name": "Fuel System Service",
+    "description": "Fuel system cleaning, injector service, and fuel pump replacement",
+    "category": "mechanical",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 5000,
+    "estimatedDurationHrs": 1.25,
+    "isActive": true
+  },
+  {
+    "name": "Cooling System Service",
+    "description": "Cooling system maintenance including radiator repair and coolant replacement",
+    "category": "mechanical",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 4000,
+    "estimatedDurationHrs": 1,
+    "isActive": true
+  },
+  {
+    "name": "Exhaust System Repair",
+    "description": "Exhaust system inspection, repair, and replacement services",
+    "category": "mechanical",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 7000,
+    "estimatedDurationHrs": 1.5,
+    "isActive": true
+  },
+  {
+    "name": "Bodywork and Paint",
+    "description": "Minor bodywork repairs, dent removal, and paint touch-up services",
+    "category": "other",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 15000,
+    "estimatedDurationHrs": 5,
+    "isActive": true
+  },
+  {
+    "name": "Glass Replacement",
+    "description": "Windshield and window replacement services",
+    "category": "other",
+    "serviceTypes": ["garage"],
+    "estimatedCost": 8000,
+    "estimatedDurationHrs": 2,
+    "isActive": true
+  },
+  {
+    "name": "Emergency Towing",
+    "description": "24/7 emergency towing services for breakdowns and accidents",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 3000,
+    "estimatedDurationHrs": 0.5,
+    "isActive": true
+  },
+  {
+    "name": "Long Distance Towing",
+    "description": "Long distance towing services for vehicle transport",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 5000,
+    "estimatedDurationHrs": 1,
+    "isActive": true
+  },
+  {
+    "name": "Recovery Services",
+    "description": "Vehicle recovery services for stuck or overturned vehicles",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 8000,
+    "estimatedDurationHrs": 1.5,
+    "isActive": true
+  },
+  {
+    "name": "Flatbed Towing",
+    "description": "Specialized flatbed towing for luxury and damaged vehicles",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 4000,
+    "estimatedDurationHrs": 0.75,
+    "isActive": true
+  },
+  {
+    "name": "Motorcycle Towing",
+    "description": "Specialized towing services for motorcycles and scooters",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 2500,
+    "estimatedDurationHrs": 0.5,
+    "isActive": true
+  },
+  {
+    "name": "Heavy Vehicle Towing",
+    "description": "Towing services for trucks, buses, and other heavy vehicles",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 12000,
+    "estimatedDurationHrs": 2,
+    "isActive": true
+  },
+  {
+    "name": "Jump Start Service",
+    "description": "Battery jump start service for dead batteries",
+    "category": "electrical",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 1500,
+    "estimatedDurationHrs": 0.25,
+    "isActive": true
+  },
+  {
+    "name": "Fuel Delivery",
+    "description": "Emergency fuel delivery service for vehicles that run out of fuel",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 2000,
+    "estimatedDurationHrs": 0.33,
+    "isActive": true
+  },
+  {
+    "name": "Lockout Service",
+    "description": "Vehicle lockout service for keys locked inside vehicles",
+    "category": "other",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 2500,
+    "estimatedDurationHrs": 0.42,
+    "isActive": true
+  },
+  {
+    "name": "Tire Change Service",
+    "description": "On-site tire change service for flat tires",
+    "category": "mechanical",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 2000,
+    "estimatedDurationHrs": 0.5,
+    "isActive": true
+  },
+  {
+    "name": "Minor Repairs",
+    "description": "Minor roadside repairs and temporary fixes",
+    "category": "mechanical",
+    "serviceTypes": ["towing"],
+    "estimatedCost": 4000,
+    "estimatedDurationHrs": 0.75,
+    "isActive": true
+  }
+]

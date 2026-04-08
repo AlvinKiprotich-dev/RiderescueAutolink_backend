@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5000/services/reviews
+@token = Bearer your_jwt_token_here
+@serviceId = 64f22b24b28b28b28b28b28b
+@reviewId = 64f22b24b28b28b28b28b28c
+
+### Create Review
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "service": "{{serviceId}}",
+  "rating": 5,
+  "comment": "Excellent service! Very professional and completed the work on time. Highly recommended."
+}
+
+### Get All Reviews
+GET {{baseUrl}}
+
+### Get Review by ID
+GET {{baseUrl}}/{{reviewId}}
+
+### Get Reviews by Service
+GET {{baseUrl}}/service/{{serviceId}}
+
+### Get Review Statistics
+GET {{baseUrl}}/stats/{{serviceId}}
+
+### Update Review
+PUT {{baseUrl}}/{{reviewId}}
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "rating": 4,
+  "comment": "Good service, but could be faster. Still recommend."
+}
+
+### Delete Review
+DELETE {{baseUrl}}/{{reviewId}}
+Authorization: {{token}} 

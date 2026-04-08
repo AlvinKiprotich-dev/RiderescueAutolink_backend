@@ -1,0 +1,46 @@
+@baseUrl = http://localhost:5000/vehicles
+@authToken = your_auth_token_here
+@vehicleId = 682e18b626804aa80722b9d4
+
+### Create New Vehicle ✅
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "make": "Toyota",
+  "model": "Camry",
+  "year": 2020,
+  "numberPlate": "KBB128D",
+  "vin": "1HGCM8233A123450t",
+  "color": "Silver",
+  "type": "car",
+  "name": "My Car"
+}
+
+### Get Vehicle by ID ✅
+GET {{baseUrl}}/{{vehicleId}}
+Authorization: Bearer {{authToken}}
+
+### Get User's Vehicles ✅
+GET {{baseUrl}}/user
+Authorization: Bearer {{authToken}}
+
+### Update Vehicle ✅
+PUT {{baseUrl}}/{{vehicleId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "make": "Toyota",
+  "model": "Camry",
+  "year": 2020,
+  "numberPlate": "KAA123A",
+  "vin": "1HGCM82633A123456",
+  "color": "Black",
+  "type": "car"
+}
+
+### Delete Vehicle ✅
+DELETE {{baseUrl}}/{{vehicleId}}
+Authorization: Bearer {{authToken}}

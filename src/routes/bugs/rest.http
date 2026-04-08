@@ -1,0 +1,65 @@
+### Create a new bug report
+POST http://localhost:3000/bugs
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "App crashes on login",
+  "description": "The app crashes immediately when trying to log in with valid credentials. This happens consistently on Android devices.",
+  "category": "crash",
+  "severity": "high",
+  "deviceInfo": {
+    "platform": "android",
+    "version": "13",
+    "model": "Samsung Galaxy S21",
+    "os": "Android 13"
+  },
+  "appVersion": "1.0.0",
+  "stepsToReproduce": [
+    "Open the app",
+    "Enter valid email and password",
+    "Tap login button",
+    "App crashes immediately"
+  ]
+}
+
+### Get all bug reports (admin only)
+GET http://localhost:3000/bugs
+Authorization: Bearer {{authToken}}
+
+### Get user's bug reports
+GET http://localhost:3000/bugs/my-reports
+Authorization: Bearer {{authToken}}
+
+### Get specific bug report
+GET http://localhost:3000/bugs/{{bugReportId}}
+Authorization: Bearer {{authToken}}
+
+### Update bug report
+PUT http://localhost:3000/bugs/{{bugReportId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Updated bug title",
+  "description": "Updated description with more details",
+  "severity": "critical"
+}
+
+### Update bug report status (admin only)
+PATCH http://localhost:3000/bugs/{{bugReportId}}/status
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "status": "in_progress",
+  "adminNotes": "Investigating the issue"
+}
+
+### Delete bug report
+DELETE http://localhost:3000/bugs/{{bugReportId}}
+Authorization: Bearer {{authToken}}
+
+### Get bug report statistics (admin only)
+GET http://localhost:3000/bugs/stats/overview
+Authorization: Bearer {{authToken}} 
